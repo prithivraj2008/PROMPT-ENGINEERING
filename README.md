@@ -326,18 +326,6 @@ Large Language Models learn from large datasets and generate text through learne
 
 Generative AI has applications in education, software, healthcare, creative work and business. Responsible use requires verification, privacy protection, fairness and human oversight.
 
-## 12. References
-
-1. Vaswani, A. et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762). NeurIPS.
-2. Goodfellow, I. et al. (2014). [Generative Adversarial Nets](https://arxiv.org/abs/1406.2661). NeurIPS.
-3. Kingma, D. P. and Welling, M. (2013). [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114).
-4. Ho, J., Jain, A. and Abbeel, P. (2020). [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239).
-5. Devlin, J. et al. (2018). [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805).
-6. Brown, T. B. et al. (2020). [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165).
-7. Kaplan, J. et al. (2020). [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361).
-8. [OpenAI research](https://openai.com/research/).
-9. [Google DeepMind research](https://deepmind.google/research/).
-10. [Hugging Face documentation](https://huggingface.co/docs).
 
 ---
 
