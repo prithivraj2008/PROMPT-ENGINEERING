@@ -1,6 +1,5 @@
 # Generative AI and Large Language Models (LLMs)
 
-![Generative AI and Large Language Models report cover](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/cover.svg)
 
 <p align="center">
   <strong>Comprehensive Laboratory Report</strong><br>
