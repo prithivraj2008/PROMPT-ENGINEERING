@@ -76,7 +76,17 @@ Artificial Intelligence (AI) is the broad field of creating computer systems tha
 
 Machine Learning (ML) is a subset of AI in which systems learn patterns from data. Deep Learning (DL) is a subset of ML that uses neural networks with multiple layers to learn complex representations.
 
-![Nested relationship between AI, machine learning and deep learning](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/ai-ml-dl.svg)
+
+```mermaid
+flowchart TB
+    A["ARTIFICIAL INTELLIGENCE"] --> B["MACHINE LEARNING"]
+    B --> C["DEEP LEARNING"]
+    C --> D["NEURAL NETWORKS"]
+    A --> E["EXPERT SYSTEMS"]
+    B --> F["DECISION TREES"]
+    C --> G["CNN / RNN / TRANSFORMERS"]
+```
+
 
 **Example:** An email spam filter can learn from previously labelled messages and use those patterns to classify new emails. A rule-based AI system might flag a message because it contains a suspicious sender address, while an ML spam filter learns patterns from thousands of labelled spam and legitimate messages. A deep-learning model may learn more complex relationships between words, links and message structure.
 
@@ -94,7 +104,17 @@ A simplified generation process is:
 4. A decoding or generation procedure produces an output.
 5. The output is returned to the user.
 
-![Generative AI inference workflow](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/genai-workflow.svg)
+
+```mermaid
+flowchart LR
+    A([User Prompt]) --> B[Input Processing]
+    B --> C[Tokenization]
+    C --> D[Generative Model]
+    D --> E[Output Generation]
+    E --> F[Response Validation]
+    F --> G([Generated Content])
+```
+
 
 **Worked example — text generation:** Prompt: `Write a two-line explanation of photosynthesis for a school student.` A language model processes the instruction and generates a short explanation, for example: `Plants use sunlight to make food from water and carbon dioxide. This process is called photosynthesis.` The wording is an illustrative sample, not a recorded model experiment.
 
@@ -123,7 +143,18 @@ A GAN contains two neural networks trained in competition:
 
 During training, the generator attempts to create more realistic samples while the discriminator attempts to distinguish generated samples from real ones. Their competing objectives drive learning.
 
-![GAN generator and discriminator architecture](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/gan-architecture.svg)
+
+```mermaid
+flowchart TB
+    A["Random Noise"] --> B["Generator Network"]
+    B --> C["Synthetic Image"]
+    C --> D["Discriminator"]
+    E["Real Training Image"] --> D
+    D --> F{"Real or Fake?"}
+    F -->|Feedback| B
+    F -->|Classification| G["Discriminator Output"]
+```
+
 
 **Example:** A GAN trained on a dataset of flower photographs can generate a new flower-like image. During training, the generator creates a candidate flower image; the discriminator compares it with real training images and provides a learning signal. The generated result is synthetic and may contain visual defects.
 
@@ -135,7 +166,17 @@ A Variational Autoencoder learns a probabilistic latent representation of input 
 - **Latent sampling:** A latent vector is sampled using the learned distribution.
 - **Decoder:** Uses the sampled vector to reconstruct the input or generate a new sample.
 
-![VAE encoder latent space and decoder](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/vae-architecture.svg)
+
+```mermaid
+flowchart LR
+    A["Input Image"] --> B["Encoder"]
+    B --> C["Mean and Variance"]
+    C --> D["Latent Space Sampling"]
+    D --> E["Decoder"]
+    E --> F["Reconstructed Image"]
+    F -.-> A
+```
+
 
 **Example:** Imagine a VAE trained on handwritten digits from the MNIST dataset. The encoder maps an image of the digit `3` to a latent distribution. A vector sampled from that distribution is passed to the decoder, which reconstructs a digit-like image. Nearby latent points can often decode into visually similar digits.
 
@@ -145,7 +186,21 @@ Diffusion models learn to generate data by reversing a gradual noising process.
 
 During training, noise is progressively added to data. The model learns to estimate or remove the noise at different steps. During generation, the model starts with noise and repeatedly denoises it to produce a sample.
 
-![Forward noising and reverse denoising process in diffusion models](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/diffusion-process.svg)
+
+```mermaid
+flowchart TB
+    subgraph Training
+        A["Original Image"] --> B["Add Noise"]
+        B --> C["Noisy Image"]
+        C --> D["Learn Noise Prediction"]
+    end
+
+    subgraph Generation
+        E["Random Noise"] --> F["Denoising Network"]
+        F --> G["Remove Noise Step by Step"]
+        G --> H["Generated Image"]
+    end
+```
 
 **Example:** A user enters `a red bicycle parked beside a tree in a quiet street`. A text-to-image diffusion model starts from a noisy representation and progressively denoises it while conditioning on the prompt. The final image is a generated interpretation; details may differ from the exact instruction.
 
@@ -186,7 +241,20 @@ LLMs can perform tasks such as:
 
 Many widely used language models generate text by predicting one token at a time. The model processes the current context, calculates scores for possible next tokens, selects a token according to its decoding strategy, and repeats.
 
-![Autoregressive LLM next-token generation workflow](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/llm-next-token.svg)
+
+```mermaid
+flowchart TB
+    A["Enter Text Prompt"] --> B["Tokenizer"]
+    B --> C["Token IDs"]
+    C --> D["Transformer Model"]
+    D --> E["Next Token Prediction"]
+    E --> F{"End of Response?"}
+    F -->|No| G["Append Predicted Token"]
+    G --> D
+    F -->|Yes| H["Decode Tokens"]
+    H --> I["Final Text Response"]
+```
+
 
 **Worked example:** Suppose the prompt is `The capital of France is`. The model calculates scores for possible next tokens. A token corresponding to ` Paris` may receive a high score. After selecting it, the model can continue generating further tokens. Token boundaries do not always match complete words, so the actual tokenization can differ from this simplified sentence example. This is an illustration, not a measured probability from a specific model.
 
@@ -203,7 +271,20 @@ The Transformer architecture was introduced in the 2017 paper *Attention Is All 
 5. **Residual connections and normalization:** Help information and gradients flow through deep networks.
 6. **Output layer:** Converts the final representation into scores for possible output tokens in a language model.
 
-![Simplified decoder-style Transformer block](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/transformer-architecture.svg)
+
+
+```mermaid
+flowchart LR
+    A["Raw Data"] --> B["Data Cleaning"]
+    B --> C["Tokenization"]
+    C --> D["Pre-training"]
+    D --> E["Instruction Fine-tuning"]
+    E --> F["Model Evaluation"]
+    F --> G["Deployment"]
+    G --> H["Monitoring"]
+```
+
+
 
 **Simple self-attention example:** In the sentence `The animal did not cross the road because it was tired`, the word `it` needs context to understand its reference. Self-attention allows the representation of `it` to use information from other words in the sentence. Attention weights are learned and computed from the input; this example explains the intuition rather than showing actual numerical weights.
 
@@ -233,7 +314,9 @@ Training allows a model to learn patterns by adjusting its parameters according 
 6. **Evaluation:** Assess quality, robustness, safety and task performance.
 7. **Deployment and monitoring:** Serve the model and monitor its behavior over time.
 
-![Typical LLM training and evaluation pipeline](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/llm-training.svg)
+
+
+
 
 ### 6.1 Data and compute requirements
 
@@ -250,7 +333,27 @@ The exact process differs between model developers. Not every model uses the sam
 
 Generative AI is used in many domains. It can assist people with drafting, summarization, content creation and information processing.
 
-![Generative AI application areas](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/applications.svg)
+
+```mermaid
+mindmap
+  root((Generative AI))
+    Education
+      Study Assistance
+      Question Generation
+    Healthcare
+      Documentation
+      Research Support
+    Software
+      Code Generation
+      Debugging
+    Creative Media
+      Image Creation
+      Music Generation
+    Business
+      Report Writing
+      Customer Support
+```
+
 
 | Domain | Example application | Important consideration |
 |---|---|---|
@@ -294,7 +397,24 @@ Scaling refers to changing model size, training data and computational resources
 - **Training data:** Quantity, quality, diversity and relevance of examples.
 - **Compute:** Processing hardware and total computational budget used during training.
 
-![Model size, data and compute as dimensions of LLM scaling](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/scaling.svg)
+
+```mermaid
+flowchart TB
+    A["LLM Performance"] --> B["Model Parameters"]
+    A --> C["Training Data"]
+    A --> D["Computational Resources"]
+
+    B --> E["Model Capacity"]
+    C --> F["Data Quality and Diversity"]
+    D --> G["Training Compute"]
+
+    E --> H["Evaluation and Optimization"]
+    F --> H
+    G --> H
+
+    H --> I["Task Performance"]
+```
+
 
 ### 9.2 Potential effects
 
@@ -345,13 +465,7 @@ The assignment also requires standardized prompts and a comparison of AI tools. 
 
 The comparison covers ChatGPT, Google Gemini, Claude and Perplexity. The same five prompts should be submitted to each tool. Record the exact model/version, test date, search setting, complete response and response time.
 
-### Evaluation criteria
 
-Responses are evaluated using a common 1–5 rubric for **Accuracy, Creativity, Hallucination Control, Reasoning and Speed**. The detailed procedure, scoring definitions, run log and summary table are available in [Model Comparison and Evaluation](evaluation/model-comparison.md).
-
-**Experimental integrity:** The prompt set and evaluation framework are prepared in this repository. Numerical scores and a final winner must be based on actual runs and verified responses; they are not fabricated or inferred from brand names.
-
----
 
 ## Result
 
